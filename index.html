@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VACATION DOOMSDAY CLOCK</title>
+
+<style>
+body {
+  background: radial-gradient(circle, #000 60%, #300000);
+  color: #ff3333;
+  font-family: 'Arial Black', sans-serif;
+  text-align: center;
+  padding-top: 8%;
+  animation: alertPulse 2s infinite;
+}
+
+@keyframes alertPulse {
+  0% { background-color: #000; }
+  50% { background-color: #200000; }
+  100% { background-color: #000; }
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: 4px;
+}
+
+.countdown {
+  font-size: 2.5em;
+  margin-top: 25px;
+  color: #00ffcc;
+}
+
+.warning {
+  margin-top: 30px;
+  font-size: 1.2em;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 0.9em;
+  color: #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚠ VACATION DOOMSDAY ⚠</h1>
+<p>AUTHORIZED BY: <strong>JIM IRVING</strong></p>
+<p>Destination: Philippines 🇵🇭</p>
+
+<div class="countdown" id="timer">CALCULATING...</div>
+
+<div class="warning">
+THIS IS NOT A DRILL<br>
+VACATION IMPACT IMMINENT
+</div>
+
+<div class="footer">
+END OF WORK WORLD — MARCH 20, 2026
+</div>
+
+<audio id="alarm">
+  <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const vacationDate = new Date("March 20, 2026 00:00:00").getTime();
+let alarmPlayed = false;
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = vacationDate - now;
+
+  if (distance <= 0 && !alarmPlayed) {
+    document.getElementById("timer").innerHTML = "VACATION HAS ARRIVED";
+    document.getElementById("alarm").play();
+    alarmPlayed = true;
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("timer").innerHTML =
+    days + " DAYS : " +
+    hours + " HRS : " +
+    minutes + " MIN : " +
+    seconds + " SEC";
+
+}, 1000);
+</script>
+
+</body>
+</html>
